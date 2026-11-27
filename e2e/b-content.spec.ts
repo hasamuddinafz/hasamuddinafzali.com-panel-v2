@@ -24,6 +24,12 @@ test("upload media, describe it and keep it while it is used", async ({ app }) =
     buffer: await picture(app, "#1f4fff"),
   });
   await expect(app.getByText("File uploaded.")).toBeVisible();
+  // The picture itself must load, not only its blurred stand in.
+  await expect
+    .poll(() =>
+      app.getByRole("img", { name: "blue-block.png" }).evaluate((x: HTMLImageElement) => x.naturalWidth),
+    )
+    .toBeGreaterThan(0);
   await checkAccessibility(app, "media-grid");
 
   await app.getByRole("button", { name: /blue-block\.png/ }).click();

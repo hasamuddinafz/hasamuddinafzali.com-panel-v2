@@ -18,7 +18,6 @@ export function Thumbnail({ media, className }: { media: Media; className?: stri
       src={url}
       alt={media.altText || media.fileName}
       loading="lazy"
-      crossOrigin="anonymous"
       className={cx("bg-surface object-cover", className)}
       style={
         media.blurDataUrl
