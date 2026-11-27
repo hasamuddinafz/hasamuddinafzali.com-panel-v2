@@ -135,7 +135,7 @@ test("settings, navigation, redirects, users, security and the audit log", async
 
   await go(app, "/audit-log");
   await app.getByLabel("Filter by item type").selectOption("Redirect");
-  await expect(app.getByText("Created").first()).toBeVisible();
+  await expect(app.locator("main ol").getByText("Created").first()).toBeVisible();
   await app.getByText("Details").first().click();
   await checkAccessibility(app, "audit-log");
 
@@ -168,8 +168,11 @@ test("command palette, theme and sidebar by keyboard", async ({ app }) => {
   await app.getByRole("button", { name: "Open the sidebar" }).click();
 
   await app.reload();
+  await expect(app.locator("main h1")).toBeVisible();
   await app.keyboard.press("Tab");
   await expect(app.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await app.keyboard.press("Enter");
+  await expect(app.locator("main")).toBeFocused();
 });
 
 test("every screen works on a phone", async ({ app }) => {
@@ -196,7 +199,7 @@ test("every screen works on a phone", async ({ app }) => {
   for (const path of screens) {
     await go(app, path);
     await expect(app.locator("main h1")).toBeVisible();
-    await app.waitForLoadState("networkidle");
+    await expect(app.locator("main .animate-spin")).toHaveCount(0);
     await expectNoSideScroll(app, path);
     const shots = process.env.E2E_SHOTS;
     if (shots) await app.screenshot({ path: `${shots}/phone${path.replace(/\//g, "-") || "-home"}.png` });
