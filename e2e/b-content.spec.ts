@@ -59,6 +59,7 @@ test("create a post, autosave it, preview it and publish it", async ({ app, requ
   await checkAccessibility(app, "posts");
   await app.getByRole("link", { name: "New post" }).first().click();
   await expect(app.getByRole("heading", { name: "New post" })).toBeVisible();
+  await checkAccessibility(app, "post-new");
 
   await app.getByLabel("Title", { exact: true }).fill("Writing from the end to end test");
   const body = app.getByRole("textbox", { name: "Body text" });
@@ -152,6 +153,8 @@ test("create a post, autosave it, preview it and publish it", async ({ app, requ
 });
 
 test("create projects and reorder them", async ({ app, request }) => {
+  // Autosave alone takes up to 10 seconds, so this long journey gets more time.
+  test.setTimeout(120_000);
   for (const title of ["Alpha project", "Bravo project"]) {
     await api(request, "post", "/admin/projects", { title, category: "Web", summary: "For the order test." });
   }
@@ -211,4 +214,39 @@ test("create projects and reorder them", async ({ app, request }) => {
   await go(app, "/projects/new");
   await expect(app.getByRole("heading", { name: "New project" })).toBeVisible();
   await checkAccessibility(app, "project-new");
+
+  // A new project is saved on its own, then scheduled and previewed.
+  await app.getByLabel("Title", { exact: true }).fill("Charlie project");
+  await app.getByLabel("Summary").fill("Saved by autosave.");
+  await expect(app).toHaveURL(/\/projects\/[0-9a-f-]{36}/, { timeout: 20_000 });
+  const id = app.url().split("/").pop()!;
+  await app.getByRole("button", { name: "More actions" }).click();
+  await app.getByRole("menuitem", { name: "Schedule" }).click();
+  await checkAccessibility(app, "schedule");
+  await app.getByRole("dialog").getByRole("button", { name: "Schedule" }).click();
+  await expect
+    .poll(async () => (await api(request, "get", `/admin/projects/${id}`)).status)
+    .toBe("Scheduled");
+
+  await app.context().route(/\/api\/preview\?/, (route) => route.fulfill({ body: "Preview" }));
+  const popup = app.waitForEvent("popup");
+  await app.getByRole("button", { name: "Preview", exact: true }).first().click();
+  const preview = await popup;
+  await expect.poll(() => preview.url()).toContain("type=project");
+  await preview.close();
+
+  await app.getByRole("button", { name: "Publish now" }).click();
+  await expect(app.getByText("The project is published.")).toBeVisible();
+  await app.getByRole("button", { name: "More actions" }).click();
+  await app.getByRole("menuitem", { name: "Revisions" }).click();
+  await expect(app.getByRole("dialog").getByRole("button", { name: "Restore" }).first()).toBeVisible();
+  await app.keyboard.press("Escape");
+  await app.getByRole("button", { name: "More actions" }).click();
+  await app.getByRole("menuitem", { name: "Move to trash" }).click();
+  await app.getByRole("dialog").getByRole("button", { name: "Move to trash" }).click();
+  await expect(app.getByRole("heading", { name: "Projects", level: 1 })).toBeVisible();
+  await go(app, "/trash");
+  await app.getByRole("button", { name: "Restore Charlie project" }).click();
+  await expect(app.getByText('"Charlie project" was restored as a draft.')).toBeVisible();
+  await expect.poll(async () => (await api(request, "get", `/admin/projects/${id}`)).status).toBe("Draft");
 });

@@ -1,4 +1,4 @@
-import { API_URL } from "./env";
+import { ADMIN_URL, API_URL } from "./env";
 import { api, checkAccessibility, expect, expectNoSideScroll, go, test } from "./support";
 
 test("read a message, add notes, mark it as spam and delete it", async ({ app, request }) => {
@@ -12,6 +12,8 @@ test("read a message, add notes, mark it as spam and delete it", async ({ app, r
   });
   expect(sent.status()).toBe(202);
 
+  // Coming from another screen loads the dashboard again.
+  await go(app, "/trash");
   await go(app, "/");
   await expect(app.getByRole("link", { name: "Jordan Example" })).toBeVisible();
   await checkAccessibility(app, "dashboard");
@@ -175,9 +177,27 @@ test("command palette, theme and sidebar by keyboard", async ({ app }) => {
   await expect(app.locator("main")).toBeFocused();
 });
 
-test("every screen works on a phone", async ({ app }) => {
+test("every screen works on a phone", async ({ app, request, browser }) => {
   await app.setViewportSize({ width: 375, height: 760 });
+  // Screens of single items, with real ids.
+  await request.post(`${API_URL}/api/v1/public/contact`, {
+    data: {
+      name: "Phone Reader",
+      email: "phone@example.com",
+      subject: "Other",
+      message:
+        "A long message to read on a small screen, with a verylongwordthatmustwrapsomewhereonthephone.",
+    },
+  });
+  const post = (await api(request, "get", "/admin/posts?pageSize=1")).items[0].id;
+  const project = (await api(request, "get", "/admin/projects?pageSize=1")).items[0].id;
+  const message = (await api(request, "get", "/admin/messages?pageSize=1")).messages.items[0].id;
   const screens = [
+    `/posts/${post}`,
+    `/projects/${project}`,
+    `/messages/${message}`,
+    "/pages/uses",
+    "/pages/about",
     "/",
     "/posts",
     "/posts/new",
@@ -202,8 +222,23 @@ test("every screen works on a phone", async ({ app }) => {
     await expect(app.locator("main .animate-spin")).toHaveCount(0);
     await expectNoSideScroll(app, path);
     const shots = process.env.E2E_SHOTS;
-    if (shots) await app.screenshot({ path: `${shots}/phone${path.replace(/\//g, "-") || "-home"}.png` });
+    const name = path.replace(/\/[0-9a-f-]{36}/, "-item").replace(/\//g, "-");
+    if (shots) await app.screenshot({ path: `${shots}/phone${name}.png` });
   }
+
+  await go(app, "/media");
+  await app.getByRole("button", { name: /blue-block/ }).click();
+  await expect(app.getByRole("dialog").getByLabel("Alt text")).toBeVisible();
+  await expectNoSideScroll(app, "media detail");
+  await app.keyboard.press("Escape");
+
+  // The sign in screen, on a new phone sized browser.
+  const guest = await browser.newContext({ viewport: { width: 375, height: 760 } });
+  const login = await guest.newPage();
+  await login.goto(`${ADMIN_URL}/login`);
+  await expect(login.getByRole("button", { name: "Sign in" })).toBeVisible();
+  await expectNoSideScroll(login, "login");
+  await guest.close();
 
   await go(app, "/");
   await app.getByRole("button", { name: "Open the menu" }).click();
