@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+/* Design tokens, the same palette as the public website. */
+:root {
+  --bg: #f3f1ec;
+  --surface: #e9e6df;
+  --raised: #faf9f6;
+  --ink: #0c0e10;
+  --muted: #50565d;
+  --accent: #1f4fff;
+  --accent-strong: #1a43d9;
+  --on-accent: #ffffff;
+  --success: #0fa47a;
+  --success-text: #07563f;
+  --danger: #d93636;
+  --danger-strong: #b72424;
+  --danger-text: #a11d1d;
+  --warning: #e5b800;
+  --warning-text: #5f4c00;
+  --line: #cfcbc2;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0c0e10;
+  --surface: #15181b;
+  --raised: #1b1f23;
+  --ink: #f3f1ec;
+  --muted: #9aa1a8;
+  --accent: #5c83ff;
+  --accent-strong: #7d9cff;
+  --on-accent: #0c0e10;
+  --success: #3ddc9f;
+  --success-text: #3ddc9f;
+  --danger: #d93636;
+  --danger-strong: #c22c2c;
+  --danger-text: #ff8a8a;
+  --warning: #e5b800;
+  --warning-text: #f2cd33;
+  --line: #262a2f;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-danger: var(--danger);
+  --color-danger-strong: var(--danger-strong);
+  --color-danger-text: var(--danger-text);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-line: var(--line);
+
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --animate-fade: fade-in 160ms ease-out;
+  --animate-rise: rise-in 180ms ease-out;
+  --animate-slide: slide-in 180ms ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      translate: 0 6px;
+    }
+  }
+  @keyframes slide-in {
+    from {
+      translate: -100% 0;
+    }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary,
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+  }
+}
+
+@layer components {
+  .label-mono {
+    @apply text-muted font-mono text-xs tracking-wide uppercase;
+  }
+
+  .field-input {
+    @apply border-line bg-raised text-ink w-full rounded-md border px-3 py-2 text-sm disabled:opacity-60 aria-invalid:border-danger;
+  }
+
+  /* Text written in Markdown, shown in the preview. */
+  .markdown {
+    @apply text-sm leading-7 break-words;
+  }
+  .markdown :where(h1, h2, h3, h4) {
+    @apply mt-6 mb-2 font-semibold;
+  }
+  .markdown h1 {
+    @apply text-2xl;
+  }
+  .markdown h2 {
+    @apply text-xl;
+  }
+  .markdown h3 {
+    @apply text-lg;
+  }
+  .markdown :where(p, ul, ol, pre, blockquote, table) {
+    @apply my-3;
+  }
+  .markdown ul {
+    @apply list-disc pl-6;
+  }
+  .markdown ol {
+    @apply list-decimal pl-6;
+  }
+  .markdown a {
+    @apply text-accent underline;
+  }
+  .markdown blockquote {
+    @apply border-accent text-muted border-l-4 pl-4;
+  }
+  .markdown code {
+    @apply bg-surface rounded px-1 py-0.5 font-mono text-[0.85em];
+  }
+  .markdown pre {
+    @apply bg-surface overflow-x-auto rounded-md p-3;
+  }
+  .markdown pre code {
+    @apply p-0;
+  }
+  .markdown img {
+    @apply max-w-full rounded-md;
+  }
+  .markdown table {
+    @apply block overflow-x-auto;
+  }
+  .markdown :where(th, td) {
+    @apply border-line border px-3 py-1 text-left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
