@@ -5,3 +5,4 @@ test-results
 pnpm-lock.yaml
 openapi.json
 src/routeTree.gen.ts
+.e2e-data
