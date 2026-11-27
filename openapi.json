@@ -17,16 +17,6 @@
               "schema": {
                 "$ref": "#/components/schemas/LoginRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LoginRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/LoginRequest"
-              }
             }
           },
           "required": true
@@ -73,16 +63,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TwoFactorLoginRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TwoFactorLoginRequest"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/TwoFactorLoginRequest"
               }
@@ -150,10 +130,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -247,16 +224,6 @@
               "schema": {
                 "$ref": "#/components/schemas/CodeRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CodeRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/CodeRequest"
-              }
             }
           },
           "required": true
@@ -301,26 +268,13 @@
               "schema": {
                 "$ref": "#/components/schemas/DisableTwoFactorCommand"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DisableTwoFactorCommand"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/DisableTwoFactorCommand"
-              }
             }
           },
           "required": true
         },
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -351,26 +305,13 @@
               "schema": {
                 "$ref": "#/components/schemas/ChangePasswordCommand"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ChangePasswordCommand"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/ChangePasswordCommand"
-              }
             }
           },
           "required": true
         },
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -445,10 +386,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -513,16 +451,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateCvProfileCommand"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvProfileCommand"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvProfileCommand"
-              }
             }
           },
           "required": true
@@ -564,16 +492,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvExperienceCommand"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvExperienceCommand"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateCvExperienceCommand"
               }
@@ -621,16 +539,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateCvEducationCommand"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvEducationCommand"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvEducationCommand"
-              }
             }
           },
           "required": true
@@ -672,16 +580,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvSkillsCommand"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvSkillsCommand"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateCvSkillsCommand"
               }
@@ -729,16 +627,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateCvLanguagesCommand"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvLanguagesCommand"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvLanguagesCommand"
-              }
             }
           },
           "required": true
@@ -780,16 +668,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvPublicationsCommand"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvPublicationsCommand"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateCvPublicationsCommand"
               }
@@ -837,16 +715,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateCvCertificatesCommand"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvCertificatesCommand"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvCertificatesCommand"
-              }
             }
           },
           "required": true
@@ -891,16 +759,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateCvProjectsCommand"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvProjectsCommand"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateCvProjectsCommand"
-              }
             }
           },
           "required": true
@@ -942,16 +800,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ReorderCvCommand"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ReorderCvCommand"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ReorderCvCommand"
               }
@@ -1226,16 +1074,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateMediaRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateMediaRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateMediaRequest"
-              }
             }
           },
           "required": true
@@ -1285,10 +1123,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -1444,10 +1279,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -1489,26 +1321,13 @@
               "schema": {
                 "$ref": "#/components/schemas/MessageStatusRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MessageStatusRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/MessageStatusRequest"
-              }
             }
           },
           "required": true
         },
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -1550,26 +1369,13 @@
               "schema": {
                 "$ref": "#/components/schemas/MessageNotesRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MessageNotesRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/MessageNotesRequest"
-              }
             }
           },
           "required": true
         },
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -1697,16 +1503,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdatePageRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdatePageRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdatePageRequest"
-              }
             }
           },
           "required": true
@@ -1831,16 +1627,6 @@
               "schema": {
                 "$ref": "#/components/schemas/PostInput"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PostInput"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/PostInput"
-              }
             }
           },
           "required": true
@@ -1939,16 +1725,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdatePostRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdatePostRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdatePostRequest"
-              }
             }
           },
           "required": true
@@ -1998,10 +1774,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -2175,16 +1948,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ScheduleRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ScheduleRequest"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/ScheduleRequest"
               }
@@ -2433,16 +2196,6 @@
               "schema": {
                 "$ref": "#/components/schemas/PreviewPostRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PreviewPostRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/PreviewPostRequest"
-              }
             }
           },
           "required": true
@@ -2567,16 +2320,6 @@
               "schema": {
                 "$ref": "#/components/schemas/ProjectInput"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProjectInput"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/ProjectInput"
-              }
             }
           },
           "required": true
@@ -2675,16 +2418,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateProjectRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateProjectRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateProjectRequest"
-              }
             }
           },
           "required": true
@@ -2734,10 +2467,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -2914,16 +2644,6 @@
               "schema": {
                 "$ref": "#/components/schemas/ScheduleRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ScheduleRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/ScheduleRequest"
-              }
             }
           },
           "required": true
@@ -3013,26 +2733,13 @@
               "schema": {
                 "$ref": "#/components/schemas/ReorderProjectsCommand"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ReorderProjectsCommand"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/ReorderProjectsCommand"
-              }
             }
           },
           "required": true
         },
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -3216,16 +2923,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PreviewProjectRequest"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/PreviewProjectRequest"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/PreviewProjectRequest"
               }
@@ -3684,26 +3381,13 @@
               "schema": {
                 "$ref": "#/components/schemas/ContactRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/ContactRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/ContactRequest"
-              }
             }
           },
           "required": true
         },
         "responses": {
           "202": {
-            "description": "Accepted",
-            "content": {
-              "application/json": { }
-            }
+            "description": "Accepted"
           },
           "default": {
             "description": "A problem",
@@ -3758,16 +3442,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateSettingsCommand"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateSettingsCommand"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateSettingsCommand"
               }
@@ -3881,16 +3555,6 @@
               "schema": {
                 "$ref": "#/components/schemas/RedirectInput"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/RedirectInput"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/RedirectInput"
-              }
             }
           },
           "required": true
@@ -3989,16 +3653,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateRedirectRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateRedirectRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateRedirectRequest"
-              }
             }
           },
           "required": true
@@ -4048,10 +3702,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -4114,16 +3765,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateNavigationCommand"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateNavigationCommand"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/UpdateNavigationCommand"
               }
@@ -4309,10 +3950,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -4358,10 +3996,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -4462,9 +4097,7 @@
                 "schema": {
                   "$ref": "#/components/schemas/FileContentResult"
                 }
-              },
-              "application/json": { },
-              "application/problem+json": { }
+              }
             }
           },
           "default": {
@@ -4531,16 +4164,6 @@
               "schema": {
                 "$ref": "#/components/schemas/TagInput"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TagInput"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/TagInput"
-              }
             }
           },
           "required": true
@@ -4596,26 +4219,13 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateTagRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateTagRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateTagRequest"
-              }
             }
           },
           "required": true
         },
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -4651,10 +4261,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
@@ -4717,16 +4324,6 @@
         "requestBody": {
           "content": {
             "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateUserCommand"
-              }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CreateUserCommand"
-              }
-            },
-            "application/*+json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateUserCommand"
               }
@@ -4828,16 +4425,6 @@
               "schema": {
                 "$ref": "#/components/schemas/UpdateUserRequest"
               }
-            },
-            "text/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateUserRequest"
-              }
-            },
-            "application/*+json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateUserRequest"
-              }
             }
           },
           "required": true
@@ -4887,10 +4474,7 @@
         ],
         "responses": {
           "204": {
-            "description": "No Content",
-            "content": {
-              "application/json": { }
-            }
+            "description": "No Content"
           },
           "default": {
             "description": "A problem",
