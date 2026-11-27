@@ -10,7 +10,8 @@ COPY . .
 ARG VITE_API_URL=https://api.hasamuddinafzali.com
 ARG VITE_WEBSITE_URL=https://hasamuddinafzali.com
 ENV VITE_API_URL=$VITE_API_URL VITE_WEBSITE_URL=$VITE_WEBSITE_URL
-RUN pnpm build
+# Only the app is checked here. The test files are not part of the image.
+RUN pnpm exec tsc -p tsconfig.app.json && pnpm exec vite build
 
 FROM nginxinc/nginx-unprivileged:alpine AS runtime
 ARG VITE_API_URL=https://api.hasamuddinafzali.com

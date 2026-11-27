@@ -90,8 +90,8 @@ test("settings, navigation, redirects, users, security and the audit log", async
   await checkAccessibility(app, "settings");
   const backup = app.waitForEvent("response", (r) => r.url().endsWith("/admin/backup"));
   await app.getByRole("button", { name: "Download backup" }).click();
-  // A machine without pg_dump answers with a clear problem instead of a file.
-  expect([200, 409]).toContain((await backup).status());
+  // The Docker image has pg_dump. A development machine without it gets a clear problem instead.
+  expect(process.env.E2E_EXTERNAL === "1" ? [200] : [200, 409]).toContain((await backup).status());
 
   await go(app, "/settings/navigation");
   await app.getByRole("button", { name: "Add link" }).first().click();

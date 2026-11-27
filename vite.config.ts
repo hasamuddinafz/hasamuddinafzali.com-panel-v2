@@ -19,7 +19,8 @@ export default defineConfig({
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
   server: { port: 5173, strictPort: true },
-  build: { sourcemap: false, chunkSizeWarningLimit: 900 },
+  // Nothing is embedded as data, so the content security policy can allow fonts from files only.
+  build: { sourcemap: false, chunkSizeWarningLimit: 900, assetsInlineLimit: 0 },
   test: {
     environment: "jsdom",
     globals: true,
