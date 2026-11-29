@@ -22,7 +22,7 @@ jobs:
     outputs:
       has-api: ${{ steps.access.outputs.has-api }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           path: panel
       # The API repository is private. A token that may read it is saved as a secret.
@@ -36,7 +36,7 @@ jobs:
             echo "has-api=false" >> "$GITHUB_OUTPUT"
             echo "::warning::Add the secret API_REPO_TOKEN to check the API types and run the end to end tests."
           fi
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         if: steps.access.outputs.has-api == 'true'
         with:
           repository: ${{ env.API_REPOSITORY }}
@@ -87,10 +87,10 @@ jobs:
     needs: checks
     if: needs.checks.outputs.has-api == 'true'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           path: panel
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: ${{ env.API_REPOSITORY }}
           token: ${{ secrets.API_REPO_TOKEN }}
