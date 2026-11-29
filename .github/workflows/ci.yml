@@ -108,7 +108,7 @@ jobs:
       - name: End to end and accessibility tests against the Docker stack
         working-directory: panel
         run: sh scripts/e2e-stack.sh
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
