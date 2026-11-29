@@ -1,17 +1,18 @@
-// Creates the API types. When the .NET SDK is available, the OpenAPI document is
-// first rebuilt from the backend, so the types can never drift.
+// Creates the API types. When the API repository is next to this one, its OpenAPI document
+// is read first, so the types can never drift. Set API_DIR if it is somewhere else.
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { copyFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
-const admin = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const project = path.resolve(admin, "../backend/src/Afzali.WebApi");
-const document = path.join(admin, "openapi.json");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const api = path.resolve(root, process.env.API_DIR ?? "../api");
+const document = path.join(root, "openapi.json");
+const project = path.join(api, "src/Afzali.WebApi");
 
 function run(command, args) {
   const result = spawnSync(command, args, {
-    cwd: admin,
+    cwd: root,
     stdio: "inherit",
     shell: process.platform === "win32",
   });
@@ -20,14 +21,13 @@ function run(command, args) {
 
 const hasDotnet = spawnSync("dotnet", ["--version"], { stdio: "ignore" }).status === 0;
 
-if (hasDotnet && existsSync(project) && !process.argv.includes("--skip-openapi")) {
+if (hasDotnet && existsSync(project)) {
   run("dotnet", ["run", "--project", project, "--no-launch-profile", "--", "openapi", document]);
+} else if (existsSync(path.join(api, "openapi.json"))) {
+  copyFileSync(path.join(api, "openapi.json"), document);
+} else {
+  console.log("The API repository was not found, so the saved openapi.json is used.");
 }
 
-run(path.join(admin, "node_modules/.bin/openapi-typescript"), [document, "-o", "src/api/schema.d.ts"]);
-run(path.join(admin, "node_modules/.bin/prettier"), [
-  "--write",
-  "--log-level",
-  "warn",
-  "src/api/schema.d.ts",
-]);
+run(path.join(root, "node_modules/.bin/openapi-typescript"), [document, "-o", "src/api/schema.d.ts"]);
+run(path.join(root, "node_modules/.bin/prettier"), ["--write", "--log-level", "warn", "src/api/schema.d.ts"]);

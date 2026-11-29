@@ -1,3 +1,4 @@
+import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, devices } from "@playwright/test";
 import { API_URL, ADMIN_URL, OWNER_EMAIL, OWNER_PASSWORD } from "./e2e/env";
@@ -5,7 +6,9 @@ import { API_URL, ADMIN_URL, OWNER_EMAIL, OWNER_PASSWORD } from "./e2e/env";
 // With E2E_EXTERNAL=1 the API and the panel already run, for example from Docker Compose.
 // Otherwise both are started here, with a fresh database in the development Postgres.
 const external = process.env.E2E_EXTERNAL === "1";
-const folder = (path: string) => fileURLToPath(new URL(path, import.meta.url));
+const folder = (relative: string) => fileURLToPath(new URL(relative, import.meta.url));
+// The API repository, next to this one unless API_DIR says otherwise.
+const webApi = path.resolve(folder("."), process.env.API_DIR ?? "../api", "src/Afzali.WebApi");
 
 export default defineConfig({
   testDir: "./e2e",
@@ -30,14 +33,13 @@ export default defineConfig({
     ? undefined
     : [
         {
-          command:
-            "node e2e/reset-db.mjs && dotnet run --project ../backend/src/Afzali.WebApi --no-launch-profile",
+          command: `node e2e/reset-db.mjs && dotnet run --project "${webApi}" --no-launch-profile`,
           url: `${API_URL}/health/ready`,
           timeout: 180_000,
           reuseExistingServer: false,
           env: {
             ASPNETCORE_ENVIRONMENT: "Development",
-            ASPNETCORE_CONTENTROOT: folder("../backend/src/Afzali.WebApi"),
+            ASPNETCORE_CONTENTROOT: webApi,
             ASPNETCORE_URLS: API_URL,
             DB_NAME: "afzali_e2e",
             ADMIN_URL: ADMIN_URL,

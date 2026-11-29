@@ -16,7 +16,7 @@
     "typecheck": "tsc -b",
     "routes": "tsr generate",
     "gen:api": "node scripts/gen-api.mjs",
-    "check:content": "node ../scripts/check-content.mjs",
+    "check:content": "node scripts/check-content.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",

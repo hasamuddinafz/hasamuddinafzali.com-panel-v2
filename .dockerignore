@@ -8,3 +8,7 @@ e2e/
 .env*
 Dockerfile
 .dockerignore
+.git/
+.github/
+scripts/
+*.md
